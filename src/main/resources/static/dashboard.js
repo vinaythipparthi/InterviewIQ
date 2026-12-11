@@ -73,7 +73,8 @@ function lineChart(trend) {
     return (wrap.innerHTML =
       '<p style="color:#9CA3AF;font-size:12px">No data yet.</p>');
 
-  const W = 700,
+  // Match narrow screens so chart labels and markers are not squeezed horizontally.
+  const W = Math.min(700, Math.max(240, window.innerWidth - 64)),
     H = 200,
     pX = 50,
     pY = 40,

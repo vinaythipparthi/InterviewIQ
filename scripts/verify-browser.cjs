@@ -10,8 +10,13 @@ const assert = require("node:assert/strict");
 
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
+  const mobile = process.argv.includes("--mobile");
   const page = await browser.newPage({
-    viewport: { width: 1440, height: 1000 },
+    viewport: mobile
+      ? { width: 390, height: 844 }
+      : { width: 1440, height: 1000 },
+    isMobile: mobile,
+    hasTouch: mobile,
   });
   page.setDefaultTimeout(15000);
   const errors = [];

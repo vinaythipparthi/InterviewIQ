@@ -101,7 +101,9 @@ Browser checks use Playwright and an installed Chrome browser:
 ```powershell
 npm.cmd install --prefix "$env:TEMP\interviewiq-browser" playwright
 node scripts/verify-browser.cjs --fixtures
+node scripts/verify-browser.cjs --fixtures --mobile
 node scripts/verify-recommendations.cjs
+node scripts/verify-responsive.cjs
 ```
 
 The fixture checks simulate AI responses to verify the interface. To run the interview browser check with live AI instead, omit `--fixtures`. These browser scripts use Windows temporary-directory paths.
