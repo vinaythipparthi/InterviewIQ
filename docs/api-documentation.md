@@ -2,6 +2,10 @@
 
 All `/api/**` routes except `/api/auth/register` and `/api/auth/login` require `Authorization: Bearer <token>`. Errors use JSON with `timestamp`, `status`, and `error` fields. Swagger UI is available at `/swagger-ui.html`.
 
+AI failures return HTTP 503 with a safe `error` description distinguishing credential/access problems, unavailable models, quota limits, provider overload, connection failures, and malformed output when that cause is available. Upstream messages, candidate text, and credentials are not returned. Render logs include the upstream status and the same safe description.
+
+For provider HTTP 503 overload only, `AIService` tries the configured Gemini fallback model before returning an error. Default fallback: `gemini-3.5-flash-lite`, configurable with `GEMINI_FALLBACK_MODEL`. Authentication, permission, and quota failures do not trigger model fallback.
+
 ## Authentication and profile
 
 | Method | Path | Request | Response |

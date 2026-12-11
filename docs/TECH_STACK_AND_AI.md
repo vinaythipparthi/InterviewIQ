@@ -118,7 +118,9 @@ The project does not currently implement:
 - Camera analysis, emotion detection, or audio-based confidence scoring.
 - Gemini Live audio, dedicated neural TTS integration, or voice cloning.
 - OCR for scanned or image-only resumes.
-- Streaming model output or automatic provider/model failover.
+- Streaming model output or failover to a different AI provider.
+
+For Gemini HTTP 503 overload errors, the shared AI service now tries the configured fallback model (`GEMINI_FALLBACK_MODEL`, default `gemini-3.5-flash-lite`). This is a real Gemini generation request. It does not apply to credential, permission, or quota errors. An empty fallback setting disables this behavior.
 
 ## 7. Where to read the implementation
 

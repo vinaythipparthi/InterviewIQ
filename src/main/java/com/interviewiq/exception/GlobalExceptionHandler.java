@@ -2,6 +2,8 @@ package com.interviewiq.exception;
 
 import java.time.Instant;
 import java.util.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
@@ -9,11 +11,15 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+  private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
   @ExceptionHandler(AiProviderException.class)
   @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
   /** Converts AI provider failures into a safe HTTP 503 response for the frontend. */
   public Map<String, Object> aiUnavailable(AiProviderException e) {
-    return body(503, "The AI service is temporarily unavailable. Please try again.");
+    log.warn(
+        "AI request failed: providerStatus={}, reason={}", e.providerStatus(), e.userMessage());
+    return body(503, e.userMessage());
   }
 
   @ExceptionHandler({ResourceNotFoundException.class, NoResourceFoundException.class})

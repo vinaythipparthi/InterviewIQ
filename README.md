@@ -50,6 +50,7 @@ Run these commands from the project root.
    | `DB_PASSWORD` | Password for that MySQL account |
    | `GEMINI_API_KEY` | Gemini Developer API credential |
    | `GEMINI_MODEL` | Model identifier; the example currently uses `gemini-3.8-flash` |
+   | `GEMINI_FALLBACK_MODEL` | Model tried for Gemini HTTP 503 overload; defaults to `gemini-3.5-flash-lite` |
    | `JWT_SECRET` | Random signing secret containing at least 32 UTF-8 bytes |
    | `UPLOAD_DIRECTORY` | Writable location for uploaded PDFs; defaults to `./uploads` |
 
@@ -133,6 +134,8 @@ docs/           Architecture and technical documentation
 ## AI behavior and limitations
 
 Gemini is an external service; quotas, network failures, or provider overload can temporarily prevent generation. The UI supports retries. Valid resume uploads can still succeed without AI skill analysis, preserving the extracted text for question personalization.
+
+When Gemini returns HTTP 503 overload, the shared AI service tries `GEMINI_FALLBACK_MODEL`. Credential, permission, model, and quota failures show specific safe messages instead of being mislabeled as temporary overload. A quota error still requires checking Google AI Studio usage/limits or waiting for the applicable limit to reset. To use the lighter model directly, set `GEMINI_MODEL=gemini-3.5-flash-lite` in Render; do not expect code changes to increase provider quotas.
 
 Scores and confidence are AI estimates from answer text. They do not measure vocal confidence, emotion, facial expressions, or hiring suitability. Speech playback and dictation use browser capabilities; they are not Gemini audio features.
 

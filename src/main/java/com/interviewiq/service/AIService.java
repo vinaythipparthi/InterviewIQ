@@ -6,19 +6,32 @@ import com.interviewiq.exception.AiProviderException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.google.genai.GoogleGenAiChatOptions;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 /** Centralizes Gemini calls and validates the JSON data used by the interview flow. */
 @Service
 public class AIService {
+  private static final Logger log = LoggerFactory.getLogger(AIService.class);
   private final ChatClient chat;
   private final ObjectMapper mapper;
+  private final String primaryModel;
+  private final String fallbackModel;
 
   /** Stores the configured chat client and JSON parser. */
-  public AIService(ChatClient chat, ObjectMapper mapper) {
+  public AIService(
+      ChatClient chat,
+      ObjectMapper mapper,
+      @Value("${spring.ai.google.genai.chat.options.model}") String primaryModel,
+      @Value("${app.ai.fallback-model:gemini-3.5-flash-lite}") String fallbackModel) {
     this.chat = chat;
     this.mapper = mapper;
+    this.primaryModel = primaryModel;
+    this.fallbackModel = fallbackModel;
   }
 
   /**
@@ -27,19 +40,41 @@ public class AIService {
    */
   public String askForJson(String prompt) {
     try {
-      String response =
-          chat.prompt()
-              .system("Return only valid JSON. Do not include markdown fences.")
-              .user(prompt)
-              .call()
-              .content();
-      if (response == null || response.isBlank()) {
-        throw new IllegalStateException("Gemini returned an empty response");
-      }
-      return response.replaceAll("(?s)^\\s*```(?:json)?\\s*|\\s*```\\s*$", "").trim();
+      return generateJson(prompt, primaryModel);
     } catch (RuntimeException error) {
-      throw new AiProviderException("Gemini request failed", error);
+      AiProviderException failure = new AiProviderException("Gemini request failed", error);
+      if (failure.providerStatus() != 503
+          || fallbackModel.isBlank()
+          || fallbackModel.equals(primaryModel)) {
+        throw failure;
+      }
+      log.warn(
+          "Gemini primary model overloaded; trying configured fallback model {}", fallbackModel);
+      try {
+        return generateJson(prompt, fallbackModel);
+      } catch (RuntimeException fallbackError) {
+        throw new AiProviderException("Gemini fallback request failed", fallbackError);
+      }
     }
+  }
+
+  /** Generates real JSON using an explicit model, without changing the shared client's defaults. */
+  private String generateJson(String prompt, String model) {
+    String response =
+        chat.prompt()
+            .system("Return only valid JSON. Do not include markdown fences.")
+            .user(prompt)
+            .options(
+                GoogleGenAiChatOptions.builder()
+                    .model(model)
+                    .responseMimeType("application/json")
+                    .build())
+            .call()
+            .content();
+    if (response == null || response.isBlank()) {
+      throw new IllegalStateException("Gemini returned an empty response");
+    }
+    return response.replaceAll("(?s)^\\s*```(?:json)?\\s*|\\s*```\\s*$", "").trim();
   }
 
   /** Scores one answer and maps the validated JSON into an AIEvaluation result. */

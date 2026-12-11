@@ -9,8 +9,9 @@ import time
 import urllib.request
 import urllib.error
 import sys
+import os
 
-BASE = "http://localhost:8038"
+BASE = os.environ.get("INTERVIEWIQ_BASE_URL", "http://localhost:8038").rstrip("/")
 token = None
 
 
