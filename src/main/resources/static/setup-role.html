@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <title>Step 1 - Select Role | InterviewIQ AI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="setup-panel-page">
+    <div class="main-container">
+      <!-- ===== TOP: Header + Stepper + Section title ===== -->
+      <div class="top-section">
+        <div class="panel-header">
+          <h1>Let's set up your interview</h1>
+          <p>Tell us about your preferences</p>
+        </div>
+
+        <div class="step-bar">
+          <div class="step active">
+            <div class="step-circle">1</div>
+            <div class="step-label">Role</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <div class="step-circle">2</div>
+            <div class="step-label">Experience</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <div class="step-circle">3</div>
+            <div class="step-label">Difficulty</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <div class="step-circle">4</div>
+            <div class="step-label">Duration</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Select Role</h2>
+          <p>Choose the role you want to practice</p>
+        </div>
+      </div>
+
+      <!-- ===== MIDDLE: Role grid (centered) ===== -->
+      <div class="role-grid">
+        <div class="role-card" data-value="Frontend Developer">
+          <div class="role-icon">💻</div>
+          <div class="role-label">Frontend Developer</div>
+        </div>
+        <div class="role-card" data-value="Backend Developer">
+          <div class="role-icon">⚙️</div>
+          <div class="role-label">Backend Developer</div>
+        </div>
+        <div class="role-card" data-value="Java Developer">
+          <div class="role-icon">☕</div>
+          <div class="role-label">Java Developer</div>
+        </div>
+        <div class="role-card" data-value="MERN Stack Developer">
+          <div class="role-icon">🟩</div>
+          <div class="role-label">MERN Stack Developer</div>
+        </div>
+        <div class="role-card" data-value="HR Interview">
+          <div class="role-icon">👥</div>
+          <div class="role-label">HR Interview</div>
+        </div>
+        <div class="role-card" data-value="DevOps Engineer">
+          <div class="role-icon">♾️</div>
+          <div class="role-label">DevOps Engineer</div>
+        </div>
+      </div>
+
+      <!-- ===== BOTTOM: Action buttons ===== -->
+      <div class="footer-actions">
+        <button
+          class="btn-back"
+          onclick="window.location.href = 'dashboard.html'"
+        >
+          ← Back
+        </button>
+        <button class="btn-next" onclick="goNext()">Next →</button>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "role";
+      const NEXT_PAGE = "experience.html";
+
+      let selected = localStorage.getItem(STORAGE_KEY) || null;
+
+      document.querySelectorAll(".role-card").forEach(
+        /* Updates this item during iteration. */ (card) => {
+          if (card.dataset.value === selected) card.classList.add("selected");
+
+          /** Updates the selected role card and persists the chosen role in localStorage. */
+          card.addEventListener(
+            "click",
+            /* Handles the browser event. */ () => {
+              document
+                .querySelectorAll(".role-card")
+                .forEach(
+                  /* Updates this item during iteration. */ (c) =>
+                    c.classList.remove("selected"),
+                );
+              card.classList.add("selected");
+              selected = card.dataset.value;
+              localStorage.setItem(STORAGE_KEY, selected);
+            },
+          );
+        },
+      );
+
+      /** Requires a selected job role before navigating to the experience step. */
+      function goNext() {
+        if (!selected) {
+          alert("Please select a role to continue.");
+          return;
+        }
+        window.location.href = NEXT_PAGE;
+      }
+    </script>
+  </body>
+</html>

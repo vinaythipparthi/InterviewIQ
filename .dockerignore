@@ -1,0 +1,17 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+target
+uploads
+.vscode
+.idea
+.settings
+.codex
+.agents
+docs
+scripts
+*.log
+*.pem
+*.key

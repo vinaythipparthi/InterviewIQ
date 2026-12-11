@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Interviews - InterviewIQ</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="account-pages.css" />
+  </head>
+  <body class="dashboard-page">
+    <div class="dash-layout">
+      <aside class="sidebar">
+        <div class="sidebar-logo">InterviewIQ <span>AI</span></div>
+        <nav class="sidebar-menu">
+          <a href="dashboard.html" class="menu-item">Dashboard</a
+          ><a href="my-interviews.html" class="menu-item active"
+            >My Interviews</a
+          ><a href="recommendations.html" class="menu-item">Recommendations</a
+          ><a href="profile.html" class="menu-item">Profile</a
+          ><a href="settings.html" class="menu-item">Settings</a
+          ><a href="login.html" class="menu-item logout" id="logout">Logout</a>
+        </nav>
+      </aside>
+      <main class="account-main">
+        <header class="account-heading">
+          <div>
+            <h1>My Interviews</h1>
+            <p>Your saved mock interview sessions and results.</p>
+          </div>
+          <a class="btn-start" href="setup-role.html">Start Interview</a>
+        </header>
+        <section
+          id="interviews"
+          class="account-card account-list"
+          aria-live="polite"
+        >
+          <div class="account-empty">Loading your interviews…</div>
+        </section>
+      </main>
+    </div>
+    <script src="my-interviews.js"></script>
+  </body>
+</html>

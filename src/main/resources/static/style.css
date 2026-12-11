@@ -1,0 +1,2224 @@
+/* ==========================================================================
+   InterviewIQ AI — SHARED STYLESHEET
+   --------------------------------------------------------------------------
+   Theme    : Purple modern UI (brand color #6C63FF)
+   Loaded by: every HTML file under src/main/resources/static/
+   --------------------------------------------------------------------------
+   📑 SECTION INDEX — which CSS block belongs to which HTML page
+   --------------------------------------------------------------------------
+     1.  Global Reset / body / <a>           → ALL pages
+     2.  Navbar (.navbar / .logo / .nav-*)   → landing.html
+     3.  Buttons (.btn family)               → reused on EVERY page
+     4.  Landing page wrapper (.landing-page)→ landing.html
+     5.  Hero section (.hero, .badge, etc.)  → landing.html
+     6.  Stats strip (.stats / .stat-box)    → landing.html
+     7.  Split layout (.split-*)             → login.html + signup.html (base)
+     8.  Auth card (.auth-card / .muted)     → login.html + signup.html
+     9.  Form inputs / .forgot               → login.html + signup.html (base)
+    10.  Divider (.divider)                  → login.html + signup.html
+    11.  Bottom text (.bottom-text)          → login.html + signup.html
+    12.  Auth page overrides (.auth-page .*) → login.html + signup.html (polish)
+    13.  Signup-only tweaks (.signup-page)   → signup.html
+    14.  Dashboard (.dashboard-page, sidebar)→ dashboard.html
+    15.  Shared wizard buttons (.btn-back/.btn-next) → setup-role/experience/difficulty/duration
+    16.  Setup panel multi-step              → setup-role.html
+    17.  Experience cards                    → experience.html
+    18.  Difficulty cards                    → difficulty.html
+    19.  Duration cards                      → duration.html
+    20.  Live interview 3-column             → live-interview.html
+    21.  Submitting page (spinner)           → submitting.html
+    22.  Result page meta pills              → result.html
+   --------------------------------------------------------------------------
+   🎨 Color cheat sheet
+     #6C63FF  → primary brand purple
+     #6366F1  → indigo accent (wizard / dashboard)
+     #111827  → primary text (almost black)
+     #6B7280  → muted secondary text
+     #F9FAFB  → page backgrounds
+     #E5E7EB  → light borders
+   ========================================================================== */
+
+/* ==========================================================================
+   1) GLOBAL RESET                                            (ALL pages)
+   --------------------------------------------------------------------------
+   Browsers add their own default margins/padding/fonts. We wipe them so OUR
+   layout behaves the same in every browser. Also sets the base font + bg.
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #f5f7fb 0%, #eceefb 100%);
+  color: #222;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==========================================================================
+   2) NAVBAR                                                  (landing.html)
+   --------------------------------------------------------------------------
+   The sticky frosted-glass top bar shown only on the landing page.
+   HTML : <nav class="navbar">
+            <div class="logo">Interview<span>IQ</span></div>
+            <ul class="nav-links"> <li><a>...</a></li> ... </ul>
+          </nav>
+   Notes:
+     • position:sticky + top:0 keeps it pinned while scrolling.
+     • backdrop-filter:blur creates the "frosted glass" look behind the bar.
+     • .nav-links .btn-primary forces white text when a nav link uses the
+       primary button styling (otherwise it would inherit nav-link gray).
+   ========================================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 60px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(108, 99, 255, 0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #6c63ff;
+  letter-spacing: -0.3px;
+}
+.logo span {
+  color: #333;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 36px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 15px;
+  font-weight: 500;
+  color: #555;
+  transition: 0.2s;
+}
+.nav-links a:hover {
+  color: #6c63ff;
+}
+.nav-links .btn-primary {
+  color: white;
+}
+
+/* ==========================================================================
+   3) BUTTONS — REUSABLE                                      (ALL pages)
+   --------------------------------------------------------------------------
+   Pattern: combine ".btn" base with a variant class, e.g.
+     <button class="btn btn-primary btn-full">Login</button>
+   --------------------------------------------------------------------------
+   Variants available:
+     .btn-primary  → solid purple gradient (main action: Sign Up, Login...)
+     .btn-outline  → transparent w/ purple border (secondary action)
+     .btn-cta      → big "Get Started" button on landing hero
+     .btn-sm       → smaller padding (used in navbar)
+     .btn-full     → 100% width (used inside auth forms)
+   Hover effect everywhere: 2px lift + bigger shadow for tactile feel.
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  text-align: center;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6c63ff, #8b85ff);
+  color: white;
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #5a54e0, #7a73f0);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(108, 99, 255, 0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #6c63ff;
+  color: #6c63ff;
+}
+.btn-outline:hover {
+  background: rgba(108, 99, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+/* CTA button (Get Started) */
+.btn-cta {
+  background: linear-gradient(90deg, #6c63ff, #7a70ff);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.25);
+}
+.btn-cta:hover {
+  background: linear-gradient(90deg, #5a54e8, #6c63ff);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(108, 99, 255, 0.35);
+  color: white;
+}
+
+.btn-sm {
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   4) LANDING PAGE WRAPPER                                    (landing.html)
+   --------------------------------------------------------------------------
+   HTML : <body class="landing-page">
+   Goal : Fit the entire landing page in ONE viewport (no scrolling).
+          Uses a column flexbox so the navbar sits on top, hero fills below.
+   ========================================================================== */
+.landing-page {
+  min-height: 100vh;
+  height: auto;
+  overflow: auto;
+  background: linear-gradient(135deg, #eef1ff, #f7f8ff);
+  display: flex;
+  flex-direction: column;
+}
+.landing-page .hero {
+  flex: none;
+  min-height: calc(100vh - 90px);
+}
+.landing-details {
+  padding: 40px max(24px, 6vw);
+  scroll-margin-top: 100px;
+  line-height: 1.7;
+}
+.landing-details h2 {
+  margin-bottom: 12px;
+}
+.landing-details ol {
+  padding-left: 24px;
+  margin-bottom: 20px;
+}
+@media (max-width: 760px) {
+  .landing-page .navbar {
+    padding: 14px 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .landing-page .nav-links {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .landing-page .hero {
+    padding: 24px 18px;
+  }
+}
+
+/* ==========================================================================
+   5) HERO SECTION                                            (landing.html)
+   --------------------------------------------------------------------------
+   Two-column area: text on the left, illustration on the right.
+   HTML pattern:
+     <section class="hero">
+       <div class="hero-inner">
+         <div class="hero-left">
+           <span class="badge">AI-Powered</span>
+           <h1>Practice with <span class="gradient-text">AI</span></h1>
+           <p class="subtitle">...</p>
+           <div class="hero-buttons">...</div>
+         </div>
+         <div class="hero-right"><img></div>
+       </div>
+     </section>
+   --------------------------------------------------------------------------
+   Tricks worth pointing:
+     • .hero::before  → decorative purple radial glow (pointer-events:none
+       so clicks pass through).
+     • .gradient-text → uses -webkit-background-clip:text + transparent fill
+       to make text show a gradient instead of a solid color.
+     • flex:1 on .hero  → it stretches to fill remaining height below navbar.
+   ========================================================================== */
+.hero {
+  position: relative;
+  flex: 1; /* fills space below navbar */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 60px 0;
+  overflow: hidden;
+}
+
+/* Soft purple glow behind the illustration */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at right,
+    rgba(108, 99, 255, 0.15),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(108, 99, 255, 0.1);
+  color: #6c63ff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 18px;
+  border: 1px solid rgba(108, 99, 255, 0.2);
+}
+
+.hero-left h1 {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 18px;
+  color: #1a1a2e;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #6c63ff, #8b85ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 17px;
+  margin-bottom: 28px;
+  max-width: 500px;
+  line-height: 1.65;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-right img {
+  max-width: 420px;
+  width: 100%;
+  filter: drop-shadow(0 20px 40px rgba(108, 99, 255, 0.3));
+  transform: scale(1.1);
+  transition: transform 0.4s ease;
+}
+.hero-right img:hover {
+  transform: scale(1.13);
+}
+
+/* ==========================================================================
+   6) STATS STRIP                                             (landing.html)
+   --------------------------------------------------------------------------
+   The white floating card under the hero showing big numbers (e.g. "10k+").
+   HTML : <div class="stats">
+            <div class="stat-box"><h2>10k+</h2><p>Users</p></div>
+            ...
+          </div>
+   Note: .stat-box:last-child removes the right border on the final box.
+   ========================================================================== */
+.stats {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  padding: 20px;
+  margin: 0 auto 24px;
+  max-width: 1180px;
+  width: calc(100% - 80px);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(108, 99, 255, 0.12);
+  border: 1px solid rgba(108, 99, 255, 0.06);
+}
+
+.stat-box {
+  text-align: center;
+  padding: 0 20px;
+  flex: 1;
+  border-right: 1px solid #eee;
+}
+.stat-box:last-child {
+  border-right: none;
+}
+.stat-box h2 {
+  background: linear-gradient(135deg, #6c63ff, #8b85ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.stat-box p {
+  color: #666;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   7) SPLIT LAYOUT — BASE                                     (login + signup)
+   --------------------------------------------------------------------------
+   Two equal columns side by side filling the screen.
+   HTML : <div class="split-container">
+            <div class="split-left">  ...image...   </div>
+            <div class="split-right"> ...form card... </div>
+          </div>
+   ⚠️ These are the BASE rules. Section 12 (.auth-page .split-*) overrides
+       them with a polished gradient background + custom paddings for the
+       actual login/signup pages.
+   ========================================================================== */
+.split-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.split-left {
+  flex: 1;
+  background: linear-gradient(135deg, #6c63ff, #8b85ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.split-left img {
+  max-width: 380px;
+  width: 80%;
+}
+
+.split-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* ==========================================================================
+   8) AUTH CARD — BASE                                        (login + signup)
+   --------------------------------------------------------------------------
+   The white form card sitting inside .split-right.
+   HTML : <div class="auth-card"> <h2>...</h2> <form>...</form> </div>
+   .muted → small grey helper line beneath the heading
+            (e.g. "Welcome back, please login").
+   Again: section 12 refines these for .auth-page.
+   ========================================================================== */
+.auth-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+  color: #222;
+}
+
+.muted {
+  color: #777;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   9) FORM INPUTS — BASE                                      (login + signup)
+   --------------------------------------------------------------------------
+   Generic styling for any <form> on the auth pages.
+   .forgot → right-aligned "Forgot password?" link (login only).
+   On focus, the input border turns purple + a soft outer glow appears.
+   ========================================================================== */
+form label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s;
+}
+
+form input:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+.forgot {
+  text-align: right;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.forgot a {
+  color: #6c63ff;
+}
+
+/* ==========================================================================
+   10) DIVIDER ("or")                                         (login + signup)
+   --------------------------------------------------------------------------
+   The horizontal line with the word "or" centered on it, between the form
+   and the Google button.
+   HTML : <div class="divider"><span>or</span></div>
+   How it works: ::before draws a line on the left, ::after on the right,
+   each 40% wide, sitting at the vertical middle (top:50%).
+   ========================================================================== */
+.divider {
+  text-align: center;
+  margin: 18px 0;
+  position: relative;
+  color: #999;
+  font-size: 13px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #eee;
+}
+.divider::before {
+  left: 0;
+}
+.divider::after {
+  right: 0;
+}
+
+/* ==========================================================================
+   11) BOTTOM TEXT                                            (login + signup)
+   --------------------------------------------------------------------------
+   The "Don't have an account? Sign up" line centered at the bottom of the
+   auth card.
+   HTML : <p class="bottom-text">... <a>Sign up</a></p>
+   ========================================================================== */
+.bottom-text {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #555;
+}
+.bottom-text a {
+  color: #6c63ff;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   12) AUTH PAGE OVERRIDES                                    (login + signup)
+   --------------------------------------------------------------------------
+   HTML : <body class="auth-page">              ← login
+          <body class="auth-page signup-page">  ← signup
+   --------------------------------------------------------------------------
+   Why these exist:
+     The base rules in sections 7–11 give a generic split-layout look.
+     These ".auth-page .xxx" rules are MORE SPECIFIC selectors so they win,
+     letting us polish the actual login/signup pages without touching the
+     base styles. This is **CSS specificity** in action.
+   What they change:
+     • .split-left  → light gradient background (instead of solid purple)
+                       + drop-shadow on the illustration
+     • .brand-block → top-left corner logo + tagline (absolute positioned)
+     • .split-right → light grey background instead of pure white
+     • .auth-card   → softer shadow, larger radius, max-width 400
+     • inputs       → bigger padding, focus ring
+     • .btn-primary → full-width gradient button (overrides base)
+     • .divider     → only ONE line (cancels the ::after from section 10)
+     • .btn-google  → white "Continue with Google" button
+   ========================================================================== */
+.auth-page {
+  height: 100vh;
+  overflow: hidden;
+  background: #f7f8ff;
+}
+
+.auth-page .split-container {
+  display: flex;
+  height: 100vh;
+  min-height: unset;
+}
+
+/* ----- LEFT: branded gradient illustration panel ----- */
+.auth-page .split-left {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(135deg, #f8faff 0%, #eef2ff 40%, #e0e7ff 100%);
+  background-image:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.6),
+      transparent 60%
+    ),
+    linear-gradient(135deg, #f8faff 0%, #eef2ff 40%, #e0e7ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow: hidden;
+}
+.auth-page .split-left img {
+  width: 380px;
+  max-width: 80%;
+  margin-left: 40px;
+  filter: drop-shadow(0 18px 35px rgba(108, 99, 255, 0.18));
+}
+
+/* ----- Top-left brand (logo + tagline) ----- */
+.auth-page .brand-block {
+  position: absolute;
+  top: 40px;
+  left: 80px;
+  z-index: 2;
+  line-height: 1.2;
+}
+.auth-page .brand-logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: #6c63ff;
+  letter-spacing: -0.2px;
+}
+.auth-page .brand-tagline {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* ----- RIGHT: form area ----- */
+.auth-page .split-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: #f9fafb;
+}
+
+/* ----- Auth Card (compact) ----- */
+.auth-page .auth-card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-page .auth-card h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+.auth-page .muted {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* ----- Form fields ----- */
+.auth-page form label {
+  display: block;
+  margin-top: 4px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+.auth-page form input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  background: #ffffff;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+  color: #111827;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.auth-page form input:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.15);
+}
+
+/* ----- Forgot password ----- */
+.auth-page .forgot {
+  text-align: right;
+  margin-top: -8px;
+  margin-bottom: 22px;
+  font-size: 12px;
+}
+.auth-page .forgot a {
+  color: #7c6cf6;
+  font-weight: 500;
+}
+
+/* ----- Login button (full width gradient) ----- */
+.auth-page .btn-primary {
+  background: linear-gradient(90deg, #6c63ff, #7a70ff);
+  color: white;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.25);
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+.auth-page .btn-primary:hover {
+  background: linear-gradient(90deg, #5a54e8, #6c63ff);
+  box-shadow: 0 8px 18px rgba(108, 99, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ----- Divider ----- */
+.auth-page .divider {
+  text-align: center;
+  margin: 28px 0;
+  position: relative;
+  color: #9ca3af;
+  font-size: 12px;
+}
+.auth-page .divider span {
+  background: #ffffff;
+  padding: 0 12px;
+  position: relative;
+  z-index: 1;
+}
+.auth-page .divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e5e7eb;
+}
+.auth-page .divider::after {
+  content: none;
+}
+
+/* ----- Google button ----- */
+.auth-page .btn-google {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  transition: 0.2s;
+}
+.auth-page .btn-google:hover {
+  background: #f9fafb;
+  transform: translateY(-1px);
+}
+
+/* ----- Bottom text ----- */
+.auth-page .bottom-text {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 13px;
+  color: #6b7280;
+}
+.auth-page .bottom-text a {
+  color: #6c63ff;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   13) SIGNUP-ONLY OVERRIDES                                  (signup.html)
+   --------------------------------------------------------------------------
+   HTML : <body class="auth-page signup-page">
+   Tiny tweaks layered on top of the shared .auth-page styles to differentiate
+   signup from login (slightly smaller heading, different image alignment).
+   ========================================================================== */
+.signup-page .auth-card h2 {
+  font-size: 22px;
+}
+
+/* Center signup illustration (no offset like login) */
+.signup-page .split-left img {
+  margin-left: 0;
+}
+
+/* Consistent spacing for the "Already have an account?" line */
+.signup-page .bottom-text {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ==========================================================================
+   14) DASHBOARD                                              (dashboard.html)
+   --------------------------------------------------------------------------
+   Sidebar on the left + main content area on the right.
+   HTML : <body class="dashboard-page">
+            <div class="dash-layout">
+              <aside class="sidebar"> ...menu... </aside>
+              <main class="dash-main"> ...cards... </main>
+            </div>
+          </body>
+   --------------------------------------------------------------------------
+   Pieces:
+     .sidebar          → 220px fixed-width left column
+     .sidebar-logo     → brand at top of the sidebar
+     .sidebar-menu     → vertical list of nav items
+     .menu-item.active → currently selected page (purple highlight)
+     .dash-main        → scrollable main area
+     .dash-header      → row with page title + "Start Interview" button
+     .btn-start        → CTA button (Start a new interview)
+     .dash-card        → reusable white content card
+   ========================================================================== */
+.dashboard-page {
+  height: 100vh;
+  overflow: hidden;
+  background: #f9fafb;
+  font-family: "Poppins", sans-serif;
+}
+
+.dash-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* ----- Sidebar ----- */
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: #ffffff;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.04);
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #6c63ff;
+  letter-spacing: -0.3px;
+  padding: 0 8px 28px;
+  border-bottom: 1px solid #f3f4f6;
+  margin-bottom: 18px;
+}
+.sidebar-logo span {
+  color: #111827;
+  font-weight: 600;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-item {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  transition: 0.2s;
+}
+.menu-item:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+.menu-item.active {
+  background: rgba(108, 99, 255, 0.1);
+  color: #6c63ff;
+}
+
+/* ----- Main content area ----- */
+.dash-main {
+  flex: 1;
+  padding: 32px 40px;
+  overflow-y: auto;
+}
+
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.dash-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.3px;
+}
+
+/* ----- Start Interview button ----- */
+.btn-start {
+  background: linear-gradient(90deg, #6c63ff, #7a70ff);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.25);
+  transition: 0.25s;
+}
+.btn-start:hover {
+  background: linear-gradient(90deg, #5a54e8, #6c63ff);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(108, 99, 255, 0.35);
+}
+
+/* ----- Welcome card ----- */
+.dash-card {
+  background: #ffffff;
+  padding: 24px 28px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.dash-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+.dash-card p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ==========================================================================
+   15) SHARED WIZARD BUTTONS                       (setup-role.html,
+                                                    experience.html,
+                                                    difficulty.html,
+                                                    duration.html)
+   --------------------------------------------------------------------------
+   The .btn-back and .btn-next styles below are USED by every page in the
+   multi-step interview wizard.
+
+   The other selectors in this block (.setup-page, .setup-wrapper,
+   .step-indicator, .setup-title, .setup-subtitle, .option-grid,
+   .option-card, .setup-nav) are leftovers from a removed legacy
+   single-page setup ("interview-setup.html" / "questions.html"). They
+   are no longer used by any HTML but kept here as reference styles —
+   safe to delete if you want to slim the file down.
+   ========================================================================== */
+.setup-page {
+  min-height: 100vh;
+  background: #f9fafb;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.setup-wrapper {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ----- Step indicator ----- */
+.step-indicator {
+  display: inline-block;
+  background: #eef2ff;
+  color: #6366f1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+/* ----- Title + subtitle ----- */
+.setup-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+.setup-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+/* ----- Option grid ----- */
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 700px;
+  margin: 0 auto 24px;
+}
+.option-grid.two-cols {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 480px;
+}
+.option-grid.three-cols {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 600px;
+}
+
+.option-card {
+  background: #ffffff;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  transition: 0.2s;
+}
+.option-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+.option-card.selected {
+  border: 1px solid #6366f1;
+  background: #f5f6ff;
+  color: #4f46e5;
+}
+
+/* ----- Navigation buttons ----- */
+.setup-nav {
+  max-width: 700px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-back {
+  border: 1px solid #e5e7eb;
+  background: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  color: #374151;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-back:hover {
+  background: #f3f4f6;
+}
+
+.btn-next {
+  background: linear-gradient(90deg, #6366f1, #7c3aed);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(99, 102, 241, 0.2);
+  transition: 0.25s;
+}
+.btn-next:hover {
+  background: linear-gradient(90deg, #4f46e5, #6d28d9);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 600px) {
+  .option-grid,
+  .option-grid.three-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .setup-title {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================================================
+   16) SETUP PANEL — MULTI-STEP WIZARD                       (setup-role.html)
+   --------------------------------------------------------------------------
+   Bigger / fancier wizard layout used for the role-selection screen.
+   Has a top header, a numbered step-progress bar, a centered role grid, and
+   a footer with back/next buttons stuck to the bottom.
+   HTML pattern:
+     <body class="setup-panel-page">
+       <div class="main-container">
+         <div class="top-section">
+           <div class="panel-header">...</div>
+           <div class="step-bar">
+             <div class="step done"><div class="step-circle">✓</div><span class="step-label">Role</span></div>
+             <div class="step-line"></div>
+             <div class="step active"><div class="step-circle">2</div><span class="step-label">Experience</span></div>
+             ...
+           </div>
+           <div class="section-heading"><h2>...</h2><p>...</p></div>
+         </div>
+         <div class="role-grid">
+           <div class="role-card selected">
+             <div class="role-icon">💻</div>
+             <div class="role-label">Frontend Developer</div>
+           </div>
+           ...
+         </div>
+         <div class="footer-actions">
+           <button class="btn-back">Back</button>
+           <button class="btn-next">Next</button>
+         </div>
+       </div>
+     </body>
+   Step states:  default = grey circle, .active = purple, .done = light purple.
+   ========================================================================== */
+.setup-panel-page {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #f9fafb;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Main wrapper fills the screen and pushes footer to bottom */
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 60px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ----- TOP section ----- */
+.top-section {
+  flex-shrink: 0;
+}
+
+.panel-header {
+  margin-bottom: 18px;
+}
+.panel-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+.panel-header p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ----- Step Progress Bar ----- */
+.step-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.step-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: white;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+.step.active .step-circle {
+  background: #6366f1;
+  color: white;
+  border-color: #6366f1;
+}
+.step.done .step-circle {
+  background: #eef2ff;
+  color: #6366f1;
+  border-color: #6366f1;
+}
+.step-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+.step.active .step-label {
+  color: #111827;
+  font-weight: 600;
+}
+.step-line {
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 0 8px 22px;
+}
+
+/* ----- Section Heading ----- */
+.section-heading h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 2px;
+}
+.section-heading p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ----- MIDDLE: Role grid (centered) ----- */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: auto;
+  max-width: 900px;
+  width: 100%;
+}
+
+.role-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 22px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.role-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.role-card.selected {
+  border: 2px solid #6366f1;
+  background: #f5f6ff;
+}
+
+.role-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.role-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+.role-card.selected .role-label {
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+/* ----- BOTTOM: Footer actions ----- */
+.footer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 18px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.setup-panel-page .btn-back {
+  border: 1px solid #e5e7eb;
+  background: white;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  color: #374151;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.setup-panel-page .btn-back:hover {
+  background: #f3f4f6;
+}
+
+.setup-panel-page .btn-next {
+  background: linear-gradient(90deg, #6366f1, #7c3aed);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(99, 102, 241, 0.2);
+  transition: 0.25s;
+}
+.setup-panel-page .btn-next:hover {
+  background: linear-gradient(90deg, #4f46e5, #6d28d9);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 800px) {
+  .setup-panel-page {
+    height: auto;
+    overflow: auto;
+  }
+  .main-container {
+    padding: 24px;
+  }
+  .role-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .step-label {
+    display: none;
+  }
+  .step-line {
+    margin-bottom: 0;
+  }
+}
+
+/* ----- Experience cards (Step 2: two large centered cards) ----- */
+.experience-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: auto;
+}
+
+.experience-card {
+  width: 320px;
+  padding: 44px 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  text-align: center;
+  background: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.experience-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+.experience-card.selected {
+  border: 2px solid #6366f1;
+  background: #f5f6ff;
+}
+
+.exp-icon {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+.exp-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+.experience-card.selected .exp-title {
+  color: #4f46e5;
+}
+.exp-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Mobile: stack the two cards vertically */
+@media (max-width: 600px) {
+  .experience-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .experience-card {
+    width: 100%;
+    max-width: 320px;
+    padding: 22px;
+  }
+}
+
+.technology-picker {
+  display: grid;
+  gap: 8px;
+  width: min(680px, 100%);
+  margin: 24px auto;
+  color: #374151;
+  font-weight: 500;
+}
+.technology-picker select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+}
+.technology-picker select:focus {
+  outline: 2px solid #6366f1;
+  border-color: transparent;
+}
+
+/* ----- Difficulty cards (Step 3: three colored cards) ----- */
+.difficulty-row {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: auto;
+}
+
+.difficulty-card {
+  width: 280px;
+  padding: 36px 28px;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 1px solid transparent;
+}
+.difficulty-card.easy {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.difficulty-card.medium {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.difficulty-card.hard {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.difficulty-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+.difficulty-card.selected {
+  border: 2px solid #6366f1;
+  background: #eef2ff;
+}
+
+.diff-icon {
+  font-size: 46px;
+  margin-bottom: 16px;
+}
+.diff-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+.difficulty-card.selected .diff-title {
+  color: #4f46e5;
+}
+.diff-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Mobile: stack vertically */
+@media (max-width: 700px) {
+  .difficulty-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .difficulty-card {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* ----- Duration cards (Step 4: three cards, middle Recommended) ----- */
+.duration-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 32px;
+  margin: auto;
+}
+
+.duration-card {
+  position: relative;
+  width: 290px;
+  padding: 42px 28px;
+  border-radius: 14px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.duration-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  border-color: #c7d2fe;
+}
+.duration-card.selected {
+  border: 2px solid #6366f1;
+  background: #f5f6ff;
+}
+
+/* Recommended highlight (default style for the middle card) */
+.duration-card.recommended {
+  border-color: #c7d2fe;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.08);
+}
+
+.recommended-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #eef2ff;
+  color: #6366f1;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dur-icon {
+  font-size: 50px;
+  margin-bottom: 18px;
+}
+.dur-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+.duration-card.selected .dur-title {
+  color: #4f46e5;
+}
+.dur-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Mobile: stack vertically */
+@media (max-width: 700px) {
+  .duration-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .duration-card {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* ==========================================================================
+   LIVE INTERVIEW — 3-COLUMN LAYOUT                     (live-interview.html)
+   --------------------------------------------------------------------------
+   The most complex page in the app. THREE columns side by side:
+     LEFT   → AI Interviewer panel (avatar + tips)
+     CENTER → Question, answer area (typed or voice), submit button
+     RIGHT  → Progress tracker (Q1, Q2, Q3...)
+   --------------------------------------------------------------------------
+   HTML skeleton:
+     <body class="interview-page">
+       <div class="interview-layout">
+         <aside class="ai-panel">...</aside>
+         <main class="interview-main">
+           <div class="live-bar">
+             <span class="live-indicator"><span class="live-dot"></span>LIVE</span>
+             <span class="live-timer">12:34</span>     ← +.ending when low
+           </div>
+           <div class="question-header">
+             <span class="q-label">Question 1 of 5</span>
+             <span class="q-tag">technical</span>
+             <span class="q-status">Answered</span>
+           </div>
+           <h2 class="question-text">...</h2>
+
+           <div class="answer-tabs">                  ← Type / Voice toggle
+             <button class="tab active">Type</button>
+             <button class="tab">Voice</button>
+           </div>
+
+           <div class="answer-panel">                 ← typed mode
+             <textarea class="answer-input"></textarea>
+           </div>
+
+           <div class="answer-panel hidden">          ← voice mode
+             <div class="voice-card">
+               <button class="big-mic">🎙️</button>   ← +.recording when active
+               <p class="voice-status">Click to start</p>
+               <div class="transcript-box">...</div>
+             </div>
+           </div>
+
+           <div class="interview-actions">
+             <button class="btn-mic">Microphone</button>
+             <button class="btn-submit">Submit Answer</button>
+           </div>
+         </main>
+         <aside class="progress-panel">
+           <ul class="progress-list">
+             <li class="done"><span class="check">✓</span> Q1</li>
+             <li class="active"><span class="check">●</span> Q2</li>
+             <li><span class="check">○</span> Q3</li>
+             ...
+           </ul>
+         </aside>
+       </div>
+     </body>
+   --------------------------------------------------------------------------
+   Animations defined here:
+     @keyframes pulse     → soft breathing glow on .ai-avatar
+     @keyframes liveBlink → pulsing red shadow on .live-dot, .live-timer.ending
+                            and .big-mic.recording
+   Responsive: at <900px the 3 columns stack vertically.
+   ========================================================================== */
+.interview-page {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #f9fafb;
+  font-family: "Poppins", sans-serif;
+}
+
+.interview-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* ----- Common panel title ----- */
+.panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 18px;
+}
+
+/* ----- LEFT: AI Interviewer panel ----- */
+.ai-panel {
+  width: 20%;
+  min-width: 220px;
+  background: white;
+  padding: 24px 20px;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  margin: 10px auto 12px;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.15);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.15);
+  }
+  50% {
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+  }
+}
+
+.ai-tagline {
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 26px;
+}
+
+.tips-block h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 10px;
+}
+.tips-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tips-list li {
+  font-size: 12.5px;
+  color: #4b5563;
+  background: #f9fafb;
+  border: 1px solid #f3f4f6;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+/* ----- CENTER: Main interview area ----- */
+.interview-main {
+  flex: 1;
+  padding: 28px 50px 36px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top live bar */
+.live-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 500;
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  animation: liveBlink 1.4s infinite;
+}
+@keyframes liveBlink {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+.live-timer {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  background: #f3f4f6;
+  padding: 5px 14px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.live-timer.ending {
+  color: #ef4444;
+  background: #fee2e2;
+  animation: liveBlink 1s infinite;
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.q-label {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+}
+.q-tag {
+  background: #eef2ff;
+  color: #6366f1;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.q-status {
+  font-size: 12px;
+  color: #22c55e;
+  font-weight: 500;
+  margin-left: auto;
+}
+
+.question-text {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.5;
+  letter-spacing: -0.2px;
+  margin-bottom: 24px;
+}
+
+.answer-input {
+  flex: 1;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+  color: #111827;
+  resize: none;
+  outline: none;
+  transition: 0.2s;
+  min-height: 200px;
+  margin-bottom: 20px;
+}
+.answer-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.interview-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn-mic {
+  border: 1px solid #e5e7eb;
+  background: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  color: #374151;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-mic:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+/* Active recording state */
+.btn-mic.recording {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #b91c1c;
+  animation: liveBlink 1.4s infinite;
+}
+
+/* ----- Answer mode tabs ----- */
+.answer-tabs {
+  display: flex;
+  gap: 8px;
+  background: #f3f4f6;
+  padding: 4px;
+  border-radius: 10px;
+  width: fit-content;
+  margin-bottom: 14px;
+}
+.answer-tabs .tab {
+  border: none;
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  color: #6b7280;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.answer-tabs .tab:hover {
+  color: #111827;
+}
+.answer-tabs .tab.active {
+  background: white;
+  color: #6366f1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* ----- Mode panels ----- */
+.answer-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  min-height: 0;
+}
+.answer-panel.hidden {
+  display: none;
+}
+
+/* ----- Voice mode card ----- */
+.voice-card {
+  flex: 1;
+  background: #f9fafb;
+  border: 1px dashed #e5e7eb;
+  border-radius: 12px;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 220px;
+}
+
+.big-mic {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #6c63ff, #7a70ff);
+  color: white;
+  font-size: 36px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(108, 99, 255, 0.3);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.big-mic:hover {
+  transform: translateY(-2px);
+}
+.big-mic.recording {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  box-shadow: 0 10px 24px rgba(239, 68, 68, 0.35);
+  animation: liveBlink 1.4s infinite;
+}
+
+.voice-status {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+  margin: 0;
+}
+.voice-status.listening {
+  color: #ef4444;
+}
+
+.transcript-box {
+  width: 100%;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: #374151;
+  line-height: 1.5;
+  min-height: 60px;
+  max-height: 110px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.btn-submit {
+  background: linear-gradient(90deg, #6c63ff, #7a70ff);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(108, 99, 255, 0.25);
+  transition: 0.25s;
+}
+.btn-submit:hover {
+  background: linear-gradient(90deg, #5a54e8, #6c63ff);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(108, 99, 255, 0.35);
+}
+
+/* ----- RIGHT: Progress tracker ----- */
+.progress-panel {
+  width: 20%;
+  min-width: 220px;
+  background: white;
+  padding: 24px 20px;
+  border-left: 1px solid #e5e7eb;
+}
+
+.progress-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.progress-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #6b7280;
+  padding: 9px 10px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+.progress-list .check {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* Done item */
+.progress-list li.done {
+  color: #4f46e5;
+  font-weight: 500;
+}
+.progress-list li.done .check {
+  color: #10b981;
+}
+
+/* Active item */
+.progress-list li.active {
+  background: #f5f6ff;
+  color: #111827;
+  font-weight: 600;
+}
+.progress-list li.active .check {
+  color: #6366f1;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 900px) {
+  .interview-page {
+    height: auto;
+    overflow: auto;
+  }
+  .interview-layout {
+    flex-direction: column;
+    height: auto;
+  }
+  .ai-panel,
+  .progress-panel {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .interview-main {
+    padding: 24px;
+  }
+  .ai-avatar {
+    width: 80px;
+    height: 80px;
+    font-size: 40px;
+  }
+}
+
+/* ==========================================================================
+   SUBMITTING PAGE                                       (submitting.html)
+   --------------------------------------------------------------------------
+   Centered loading spinner shown between the interview and the result page
+   while the AI evaluates the answers.
+   HTML : <body class="submitting-page">
+            <div class="submit-wrapper">
+              <div class="spinner"></div>
+              <h2 class="submit-title">Evaluating your answers...</h2>
+              <p class="submit-subtitle">Hang tight, this takes a few seconds</p>
+            </div>
+          </body>
+   The .spinner is pure CSS: a circle with one purple border edge that
+   rotates forever via @keyframes spin.
+   ========================================================================== */
+.submitting-page {
+  margin: 0;
+  height: 100vh;
+  background: #f9fafb;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submit-wrapper {
+  text-align: center;
+  padding: 40px;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  margin: 0 auto 28px;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.submit-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+}
+.submit-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ==========================================================================
+   RESULT PAGE — META PILLS                              (result.html)
+   --------------------------------------------------------------------------
+   Small colored pills showing relevance / confidence / fillers next to each
+   question on the result page.
+   HTML : <div class="meta-row">
+            <span class="meta-pill rel-high">High relevance</span>
+            <span class="meta-pill rel-medium">Medium relevance</span>
+            <span class="meta-pill rel-low">Low relevance</span>
+            <span class="meta-pill">3 fillers</span>
+          </div>
+   Color modifiers:
+     .rel-high   → green  (good)
+     .rel-medium → amber  (ok)
+     .rel-low    → red    (needs work)
+   Plain .meta-pill (no modifier) = neutral grey, used for filler counts etc.
+   ========================================================================== */
+.meta-row {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.meta-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
+.meta-pill.rel-high {
+  background: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+.meta-pill.rel-medium {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+.meta-pill.rel-low {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}

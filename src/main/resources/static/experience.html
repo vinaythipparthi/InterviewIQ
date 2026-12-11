@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <title>Step 2 - Experience | InterviewIQ AI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="setup-panel-page">
+    <div class="main-container">
+      <!-- ===== TOP: Header + Stepper + Section title ===== -->
+      <div class="top-section">
+        <div class="panel-header">
+          <h1>Let's set up your interview</h1>
+          <p>Tell us about your preferences</p>
+        </div>
+
+        <div class="step-bar">
+          <div class="step done">
+            <div class="step-circle">✓</div>
+            <div class="step-label">Role</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step active">
+            <div class="step-circle">2</div>
+            <div class="step-label">Experience</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <div class="step-circle">3</div>
+            <div class="step-label">Difficulty</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <div class="step-circle">4</div>
+            <div class="step-label">Duration</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Select Your Experience Level</h2>
+          <p>This helps us personalize questions for you</p>
+        </div>
+      </div>
+
+      <!-- ===== MIDDLE: Experience cards (centered) ===== -->
+      <div class="experience-row">
+        <div class="experience-card" data-value="Fresher (0–1 years)">
+          <div class="exp-icon">🎓</div>
+          <div class="exp-title">Fresher</div>
+          <div class="exp-subtitle">0 - 1 year of experience</div>
+        </div>
+        <div class="experience-card" data-value="Experienced (1+ years)">
+          <div class="exp-icon">💼</div>
+          <div class="exp-title">Experienced</div>
+          <div class="exp-subtitle">1+ years of experience</div>
+        </div>
+      </div>
+
+      <div class="technology-picker">
+        <label for="technology">Technology or skill</label>
+        <select id="technology" required>
+          <option value="Java">Java</option>
+          <option value="Spring Boot">Spring Boot</option>
+          <option value="Hibernate">Hibernate</option>
+          <option value="SQL">SQL</option>
+          <option value="Data Structures">Data Structures</option>
+          <option value="OOP">Object-Oriented Programming</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="React">React</option>
+          <option value="Node.js">Node.js</option>
+          <option value="DevOps">DevOps</option>
+          <option value="Communication">Communication</option>
+        </select>
+      </div>
+
+      <!-- ===== BOTTOM: Action buttons ===== -->
+      <div class="footer-actions">
+        <button
+          class="btn-back"
+          onclick="window.location.href = 'setup-role.html'"
+        >
+          ← Back
+        </button>
+        <button class="btn-next" onclick="goNext()">Next →</button>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "experience";
+      const NEXT_PAGE = "difficulty.html";
+
+      let selected = localStorage.getItem(STORAGE_KEY) || null;
+      const technologySelect = document.getElementById("technology");
+      const role = localStorage.getItem("role") || "";
+      technologySelect.value =
+        localStorage.getItem("technology") || technologyForRole(role);
+      if (!technologySelect.value)
+        technologySelect.value = technologyForRole(role);
+
+      /** Chooses a useful initial skill based on the selected job role. */
+      function technologyForRole(role) {
+        if (role.includes("Java")) return "Java";
+        if (role.includes("Backend")) return "Spring Boot";
+        if (role.includes("MERN") || role.includes("Frontend"))
+          return "JavaScript";
+        if (role.includes("DevOps")) return "DevOps";
+        if (role.includes("HR")) return "Communication";
+        return "JavaScript";
+      }
+
+      document.querySelectorAll(".experience-card").forEach(
+        /* Updates this item during iteration. */ (card) => {
+          if (card.dataset.value === selected) card.classList.add("selected");
+
+          /** Updates the selected experience card and persists the chosen level in localStorage. */
+          card.addEventListener(
+            "click",
+            /* Handles the browser event. */ () => {
+              document
+                .querySelectorAll(".experience-card")
+                .forEach(
+                  /* Updates this item during iteration. */ (c) =>
+                    c.classList.remove("selected"),
+                );
+              card.classList.add("selected");
+              selected = card.dataset.value;
+              localStorage.setItem(STORAGE_KEY, selected);
+            },
+          );
+        },
+      );
+
+      /** Requires a selected experience level before navigating to the difficulty step. */
+      function goNext() {
+        if (!selected) {
+          alert("Please select your experience level.");
+          return;
+        }
+        if (!technologySelect.value) {
+          alert("Please select a technology or skill.");
+          return;
+        }
+        localStorage.setItem("technology", technologySelect.value);
+        window.location.href = NEXT_PAGE;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings | InterviewIQ</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="account-pages.css" />
+  </head>
+  <body class="dashboard-page">
+    <div class="dash-layout">
+      <aside class="sidebar">
+        <div class="sidebar-logo">InterviewIQ <span>AI</span></div>
+        <nav class="sidebar-menu" aria-label="Main navigation">
+          <a href="dashboard.html" class="menu-item">Dashboard</a>
+          <a href="my-interviews.html" class="menu-item">My Interviews</a>
+          <a href="recommendations.html" class="menu-item">Recommendations</a>
+          <a href="profile.html" class="menu-item">Profile</a>
+          <a href="settings.html" class="menu-item active" aria-current="page"
+            >Settings</a
+          >
+          <a href="login.html" class="menu-item logout" id="logout">Log out</a>
+        </nav>
+      </aside>
+
+      <main class="account-main">
+        <header class="account-heading">
+          <div>
+            <h1>Settings</h1>
+            <p>Manage your account and sign-in.</p>
+          </div>
+        </header>
+
+        <section class="account-grid">
+          <article class="account-card settings-account-card">
+            <div>
+              <h2>Account</h2>
+              <p class="account-muted">Your signed-in account details</p>
+            </div>
+            <dl class="settings-details" id="accountDetails" aria-live="polite">
+              <div>
+                <dt>Name</dt>
+                <dd id="accountName">Loading…</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd id="accountEmail">Loading…</dd>
+              </div>
+              <div>
+                <dt>Account type</dt>
+                <dd id="accountRole">Loading…</dd>
+              </div>
+            </dl>
+            <p class="account-notice" id="settingsNotice" role="status"></p>
+            <a class="btn-start settings-action" href="profile.html"
+              >Edit profile</a
+            >
+          </article>
+
+          <article class="account-card settings-security-card">
+            <div>
+              <h2>Security</h2>
+              <p>
+                Sign out when you finish using a shared computer. Signing out
+                ends your session in this browser.
+              </p>
+            </div>
+            <button
+              id="signOut"
+              class="btn-start settings-action"
+              type="button"
+            >
+              Sign out
+            </button>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="settings.js"></script>
+  </body>
+</html>

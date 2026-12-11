@@ -1,0 +1,35 @@
+# Production app uses an external MySQL 8 database supplied through DB_URL.
+# The web instance and its persistent disk are paid resources: review pricing before creating.
+services:
+  - type: web
+    name: interviewiq
+    runtime: docker
+    repo: https://github.com/vinaythipparthi/InterviewIQ
+    branch: main
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /login.html
+    disk:
+      name: interviewiq-uploads
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: UPLOAD_DIRECTORY
+        value: /var/data/uploads
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=70.0 -XX:+ExitOnOutOfMemoryError
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash

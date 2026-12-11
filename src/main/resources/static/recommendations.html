@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recommendations | InterviewIQ</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="account-pages.css" />
+    <link rel="stylesheet" href="recommendations.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="dashboard-page">
+    <div class="dash-layout">
+      <aside class="sidebar">
+        <div class="sidebar-logo">InterviewIQ <span>AI</span></div>
+        <nav class="sidebar-menu" aria-label="Main navigation">
+          <a href="dashboard.html" class="menu-item">Dashboard</a>
+          <a href="my-interviews.html" class="menu-item">My Interviews</a>
+          <a
+            href="recommendations.html"
+            class="menu-item active"
+            aria-current="page"
+            >Recommendations</a
+          >
+          <a href="profile.html" class="menu-item">Profile</a>
+          <a href="settings.html" class="menu-item">Settings</a>
+          <a href="login.html" class="menu-item logout" id="logout">Logout</a>
+        </nav>
+      </aside>
+      <main class="account-main recommendations-main">
+        <header class="account-heading">
+          <div>
+            <h1>Recommendations</h1>
+            <p>A little reflection. A stronger next interview.</p>
+          </div>
+          <a href="setup-role.html" class="btn-start rec-primary"
+            >Practice again ↗</a
+          >
+        </header>
+        <section class="rec-intro" aria-labelledby="recIntroTitle">
+          <div>
+            <span class="rec-eyebrow">YOUR PRACTICE PLAN</span>
+            <h2 id="recIntroTitle">Turn feedback into your next step.</h2>
+            <p>
+              Build on what went well, focus on one improvement, and put it into
+              practice.
+            </p>
+          </div>
+          <div class="rec-intro-mark" aria-hidden="true">✦</div>
+        </section>
+        <section aria-labelledby="feedbackHeading">
+          <div class="rec-toolbar">
+            <div>
+              <h2 id="feedbackHeading">Interview feedback</h2>
+              <p id="feedbackCount" class="account-muted">
+                Your saved interview insights
+              </p>
+            </div>
+            <input
+              id="feedbackSearch"
+              class="rec-search"
+              type="search"
+              aria-label="Search interviews by role or skill"
+              placeholder="Search role or skill"
+              disabled
+            />
+          </div>
+          <div
+            id="recommendations"
+            class="rec-feed"
+            aria-live="polite"
+            aria-busy="true"
+          >
+            <div class="account-card rec-state">
+              <div class="spinner" aria-hidden="true"></div>
+              <h3>Gathering your feedback</h3>
+              <p>Loading insights from your completed interviews.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="recommendations.js"></script>
+  </body>
+</html>

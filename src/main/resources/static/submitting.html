@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evaluating your interview | InterviewIQ</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .submitting-page {
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        box-sizing: border-box;
+        display: grid;
+        place-items: center;
+        background: #f8f9fc;
+        font-family: Poppins, sans-serif;
+        color: #111827;
+      }
+      .eval-card {
+        width: min(100%, 520px);
+        box-sizing: border-box;
+        padding: 36px;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        background: white;
+        box-shadow: 0 14px 40px rgba(31, 41, 55, 0.08);
+      }
+      .spinner {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 24px;
+        border: 4px solid #e5e7eb;
+        border-top-color: #6c63ff;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+      .eval-card.has-error .spinner {
+        display: none;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .submit-title {
+        margin: 0 0 8px;
+        text-align: center;
+        font-size: 22px;
+      }
+      .submit-subtitle {
+        margin: 0 0 22px;
+        text-align: center;
+        color: #6b7280;
+      }
+      .eval-steps {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .eval-steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #9ca3af;
+      }
+      .eval-steps li.active {
+        color: #4f46e5;
+        font-weight: 600;
+      }
+      .eval-steps li.done {
+        color: #059669;
+      }
+      .step-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        font-size: 12px;
+      }
+      #retryButton {
+        display: block;
+        margin: 24px auto 0;
+        padding: 11px 20px;
+        border: 0;
+        border-radius: 9px;
+        background: #6c63ff;
+        color: white;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #retryButton[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="submitting-page">
+    <main class="eval-card" id="evalCard" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 class="submit-title" id="submitTitle">Evaluation in progress</h1>
+      <p class="submit-subtitle" id="statusText">Preparing your answers...</p>
+      <ul class="eval-steps" id="evalSteps">
+        <li><span class="step-icon">1</span> Saving your answers</li>
+        <li>
+          <span class="step-icon">2</span> Evaluating your answers with AI
+        </li>
+        <li><span class="step-icon">3</span> Preparing your results</li>
+      </ul>
+      <button id="retryButton" type="button" hidden>Try again</button>
+    </main>
+
+    <script src="api.js"></script>
+    <script>
+      const steps = document.querySelectorAll("#evalSteps li");
+      const card = document.getElementById("evalCard");
+      const statusText = document.getElementById("statusText");
+      const retryButton = document.getElementById("retryButton");
+      let returnToInterview = false;
+
+      /** Updates the checklist from the real submission stage and its current message. */
+      function updateProgress(activeIndex, message) {
+        statusText.textContent = message;
+        steps.forEach((step, index) => {
+          step.classList.toggle("done", index < activeIndex);
+          step.classList.toggle("active", index === activeIndex);
+          step.querySelector(".step-icon").textContent =
+            index < activeIndex ? "✓" : String(index + 1);
+        });
+      }
+
+      /** Submits saved answers, displays live progress, and opens the result page when ready. */
+      async function evaluateAnswers() {
+        retryButton.hidden = true;
+        returnToInterview = false;
+        card.classList.remove("has-error");
+        const answers = JSON.parse(localStorage.getItem("answers") || "[]");
+
+        if (!answers.length) {
+          card.classList.add("has-error");
+          document.getElementById("submitTitle").textContent =
+            "No answers to evaluate";
+          statusText.textContent =
+            "Return to the interview and submit at least one answer.";
+          retryButton.textContent = "Return to interview";
+          retryButton.hidden = false;
+          returnToInterview = true;
+          return;
+        }
+
+        document.getElementById("submitTitle").textContent =
+          "Evaluation in progress";
+        updateProgress(0, "Saving your answers...");
+
+        try {
+          const result = await submitInterview(answers, (message) => {
+            updateProgress(message.startsWith("Saving") ? 0 : 1, message);
+          });
+          updateProgress(2, "Your report is ready. Opening your results...");
+          steps[2].classList.add("done");
+          steps[2].classList.remove("active");
+          steps[2].querySelector(".step-icon").textContent = "✓";
+          localStorage.setItem("result", JSON.stringify(result));
+          setTimeout(() => {
+            window.location.href = "result.html";
+          }, 700);
+        } catch (error) {
+          console.error("Evaluation failed:", error);
+          card.classList.add("has-error");
+          document.getElementById("submitTitle").textContent =
+            "Evaluation could not finish";
+          statusText.textContent = `${error.message} Your answers are still saved in this browser; you can safely retry.`;
+          retryButton.textContent = "Try again";
+          retryButton.hidden = false;
+        }
+      }
+
+      /** Returns to the interview when no answers exist, or safely retries the submission. */
+      function handleRetry() {
+        if (returnToInterview) {
+          window.location.href = "live-interview.html";
+          return;
+        }
+        evaluateAnswers();
+      }
+
+      retryButton.addEventListener("click", handleRetry);
+      evaluateAnswers();
+    </script>
+  </body>
+</html>
