@@ -31,6 +31,24 @@ The Blueprint selects a paid `0.5c-512mb` web instance and a 1 GB persistent dis
 
 The PDF disk is mounted at `/var/data`; the app writes to `/var/data/uploads`. MySQL data must be stored by your database provider, not in the web service filesystem. Back up the database and upload disk together when preserving resumes.
 
+## TiDB Cloud database
+
+TiDB validates references in multi-action ALTER TABLE statements against the previous table schema. The `tidb` profile therefore selects a separate migration directory that adds columns before adding their indexes and constraints. Original MySQL migrations are unchanged.
+
+For a new TiDB deployment, set `SPRING_PROFILES_ACTIVE=prod,tidb`. Keep the full prefixed TiDB username in `DB_USERNAME`, and copy its current database password into `DB_PASSWORD`.
+
+If an initial deployment already failed in V2, preserve that schema for inspection and initialize a new schema rather than disabling Flyway validation or deleting migration history:
+
+```sql
+CREATE DATABASE interviewiq_cloud;
+```
+
+Change only the database name in Render's `DB_URL` to `interviewiq_cloud`, retaining the host, port, and `sslMode=VERIFY_IDENTITY&serverTimezone=UTC` options. Set `SPRING_PROFILES_ACTIVE=prod,tidb`, then deploy the latest commit. This creates a fresh application database and does not copy any records from the previous schema. If you already have real user data, plan and verify a migration of that data before switching.
+
+Do not switch an existing successfully migrated MySQL schema to the TiDB migration directory: their V2–V5 checksums differ by design. Future schema changes must be provided in both directories.
+
+TiDB compatibility reference: [ALTER TABLE](https://docs.pingcap.com/tidbcloud/sql-statement-alter-table/).
+
 ## Verify the deployed app
 
 - Confirm the deployment uses the intended latest Git commit.

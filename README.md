@@ -136,6 +136,8 @@ Scores and confidence are AI estimates from answer text. They do not measure voc
 
 ## More documentation
 
+For TiDB Cloud, use `SPRING_PROFILES_ACTIVE=prod,tidb` with a fresh database so Flyway uses the TiDB-compatible migration directory. Recovery from an initial failed migration is described in the Render deployment guide.
+
 - [Render deployment](docs/RENDER_DEPLOYMENT.md)
 
 - [Technology stack, tools, and implemented AI concepts](docs/TECH_STACK_AND_AI.md)
